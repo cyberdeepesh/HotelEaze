@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<!-- HERO SECTION -->
+
+<section class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-20">
+
+<div class="max-w-7xl mx-auto px-6 text-center">
+
+<h1 class="text-5xl font-bold mb-4">
+Find Your Perfect Stay
+</h1>
+
+<p class="text-lg text-blue-100 mb-10">
+Search hotels, compare prices, and book your next trip easily.
+</p>
+
+
+
+<!-- SEARCH BAR -->
+
+<div class="bg-white rounded-xl shadow-xl p-6 max-w-5xl mx-auto">
+
+<form method="GET" action="{% url 'customer_dashboard' %}">
+
+<div class="grid md:grid-cols-4 gap-4">
+
+<input
+type="text"
+name="location"
+placeholder="Where are you going?"
+class="border p-3 rounded w-full text-gray-700"
+>
+
+<input
+type="date"
+name="check_in"
+class="border p-3 rounded w-full text-gray-700"
+>
+
+<input
+type="date"
+name="check_out"
+class="border p-3 rounded w-full text-gray-700"
+>
+
+<button
+class="bg-blue-600 text-white rounded px-6 py-3 hover:bg-blue-700">
+
+Search Hotels
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- FEATURED DESTINATIONS -->
+
+<section class="max-w-7xl mx-auto px-6 py-16">
+
+<h2 class="text-3xl font-bold mb-10 text-gray-800">
+Popular Destinations
+</h2>
+
+<div class="grid md:grid-cols-4 gap-6">
+
+<div class="rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+<img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" class="h-40 w-full object-cover">
+<div class="p-4">
+<h3 class="font-semibold text-lg">Goa</h3>
+<p class="text-gray-500 text-sm">120+ Hotels</p>
+</div>
+</div>
+
+<div class="rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" class="h-40 w-full object-cover">
+<div class="p-4">
+<h3 class="font-semibold text-lg">Dubai</h3>
+<p class="text-gray-500 text-sm">340+ Hotels</p>
+</div>
+</div>
+
+<div class="rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" class="h-40 w-full object-cover">
+<div class="p-4">
+<h3 class="font-semibold text-lg">Paris</h3>
+<p class="text-gray-500 text-sm">410+ Hotels</p>
+</div>
+</div>
+
+<div class="rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+<img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1" class="h-40 w-full object-cover">
+<div class="p-4">
+<h3 class="font-semibold text-lg">Maldives</h3>
+<p class="text-gray-500 text-sm">90+ Resorts</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- FEATURED HOTELS -->
+
+<section class="bg-gray-50 py-16">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold mb-10 text-gray-800">
+Featured Hotels
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+{% for hotel in hotels %}
+
+<div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
+
+{% if hotel.hotel_image %}
+<img src="{{ hotel.hotel_image.url }}" class="h-52 w-full object-cover">
+{% else %}
+<img src="https://via.placeholder.com/400x250" class="h-52 w-full object-cover">
+{% endif %}
+
+<div class="p-6">
+
+<h3 class="text-xl font-semibold mb-2">
+{{ hotel.name }}
+</h3>
+
+<p class="text-gray-500 text-sm mb-3">
+{{ hotel.city }}
+</p>
+
+<div class="flex justify-between items-center">
+
+<span class="text-blue-600 font-bold">
+From ${{ hotel.min_price }}
+</span>
+
+<a href="{% url 'hotel_detail' hotel.id %}"
+class="text-sm bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- TRUST SECTION -->
+
+<section class="py-16">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid md:grid-cols-3 gap-8 text-center">
+
+<div>
+
+<h3 class="text-xl font-semibold mb-2">
+5000+ Hotels
+</h3>
+
+<p class="text-gray-500">
+Find hotels worldwide.
+</p>
+
+</div>
+
+<div>
+
+<h3 class="text-xl font-semibold mb-2">
+Secure Booking
+</h3>
+
+<p class="text-gray-500">
+Safe and reliable payments.
+</p>
+
+</div>
+
+<div>
+
+<h3 class="text-xl font-semibold mb-2">
+24/7 Support
+</h3>
+
+<p class="text-gray-500">
+Customer service anytime.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- CTA -->
+
+<section class="bg-blue-600 text-white py-16">
+
+<div class="max-w-7xl mx-auto px-6 text-center">
+
+<h2 class="text-3xl font-bold mb-4">
+Ready for Your Next Trip?
+</h2>
+
+<p class="mb-6 text-blue-100">
+Discover amazing hotels at the best prices.
+</p>
+
+<a href="{% url 'customer_dashboard' %}"
+class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-200">
+
+Start Searching
+
+</a>
+
+</div>
+
+</section>
+
+{% endblock %}

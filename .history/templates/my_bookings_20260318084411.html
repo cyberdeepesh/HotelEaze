@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+        <div>
+            <h1 class="text-4xl font-black text-slate-900 tracking-tight">
+                My <span class="text-indigo-600">Bookings</span>
+            </h1>
+            <p class="text-slate-500 mt-2 font-medium">Manage your upcoming stays and travel history.</p>
+        </div>
+        
+        <div class="flex gap-2">
+            <div class="bg-white border border-slate-200 rounded-2xl px-6 py-3 shadow-sm">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Trips</p>
+                <p class="text-xl font-bold text-slate-900">{{ bookings|length }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50/50 border-b border-slate-100">
+                    <tr>
+                        <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Booking</th>
+                        <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Destination & Room</th>
+                        <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Stay Dates</th>
+                        <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Guests</th>
+                        <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Total Price</th>
+                        <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+                    {% for booking in bookings %}
+                    <tr class="hover:bg-slate-50/80 transition-colors group">
+                        <td class="p-5">
+                            <span class="font-mono text-sm font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-lg">
+                                #{{ booking.id }}
+                            </span>
+                        </td>
+
+                        <td class="p-5">
+                            <p class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                                {{ booking.room.hotel.name }}
+                            </p>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">
+                                {{ booking.room.title }}
+                            </p>
+                        </td>
+
+                        <td class="p-5">
+                            <div class="flex items-center gap-2">
+                                <div class="text-sm">
+                                    <p class="font-semibold text-slate-700">{{ booking.check_in|date:"M d" }}</p>
+                                    <p class="text-[10px] text-slate-400 uppercase font-bold">Check-in</p>
+                                </div>
+                                <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                                <div class="text-sm">
+                                    <p class="font-semibold text-slate-700">{{ booking.check_out|date:"M d, Y" }}</p>
+                                    <p class="text-[10px] text-slate-400 uppercase font-bold">Check-out</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="p-5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+                                {{ booking.guests }}
+                            </span>
+                        </td>
+
+                        <td class="p-5">
+                            <p class="text-lg font-black text-slate-900">
+                                ${{ booking.total_price }}
+                            </p>
+                        </td>
+
+                        <td class="p-5 text-right">
+                            {% if booking.booking_status == "confirmed" %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+                                Confirmed
+                            </span>
+
+                            {% elif booking.booking_status == "pending" %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2"></span>
+                                Pending
+                            </span>
+
+                            {% elif booking.booking_status == "cancelled" %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-2"></span>
+                                Cancelled
+                            </span>
+
+                            {% elif booking.booking_status == "completed" %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mr-2"></span>
+                                Completed
+                            </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="p-20 text-center">
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                                    <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-900">No bookings found</h3>
+                                <p class="text-slate-500 text-sm max-w-xs mx-auto mt-1">You haven't made any reservations yet. Time to plan your next adventure!</p>
+                                <a href="/" class="mt-6 bg-indigo-600 text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100">
+                                    Explore Hotels
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="mt-6 text-center text-xs text-slate-400 font-medium">
+        Need help with a booking? <a href="#" class="text-indigo-600 hover:underline">Contact our 24/7 Support Team</a>
+    </p>
+
+</div>
+
+{% endblock %}
