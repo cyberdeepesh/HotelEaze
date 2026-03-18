@@ -1,5 +1,6 @@
-{% extends "base.html" %}
 
+{% extends "base.html" %}
+{% load static %}
 {% block content %}
 
 <div class="max-w-4xl mx-auto py-10 px-6">
@@ -15,7 +16,7 @@ Book Room
 </h2>
 
 <p class="text-gray-500 mb-6">
-Price: ${{ room.price_per_night }} per night
+Price: ₹{{ room.price_per_night }} per night
 </p>
 
 <form id="bookingForm" method="POST">
@@ -62,6 +63,7 @@ required
 class="border p-3 rounded"
 >
 
+
 <select name="payment_method" class="border p-3 rounded">
 
 <option value="card">Card</option>
@@ -98,12 +100,19 @@ class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-cen
 <div class="bg-white p-8 rounded-xl w-96">
 
 <h2 class="text-xl font-bold mb-4">
-Fake Payment Gateway
+Nav Pannu Payment Gateway
 </h2>
 
 <p class="text-gray-500 mb-6">
 This is a simulated payment.
 </p>
+
+<img
+    src="{% static 'images/qr.jpeg' %}"
+    class="img-fluid rounded-top"
+    alt="QR Code"
+/>
+
 
 <button
 onclick="completePayment()"
