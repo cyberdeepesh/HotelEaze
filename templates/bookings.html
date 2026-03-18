@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-6">
+Hotel Bookings
+</h1>
+<a href="{% url 'admin_create_booking' %}"
+class="bg-indigo-600 text-white px-4 py-2 rounded-lg mb-4 inline-block">
+Create Booking
+</a>
+<div class="bg-white shadow rounded-xl overflow-hidden">
+
+<table class="w-full">
+
+<thead class="bg-gray-100">
+
+<tr>
+<th class="p-4 text-left">Customer</th>
+<th class="p-4 text-left">Room</th>
+<th class="p-4 text-left">Check In</th>
+<th class="p-4 text-left">Check Out</th>
+<th class="p-4 text-left">Guests</th>
+<th class="p-4 text-left">Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for booking in bookings %}
+
+<tr class="border-t">
+
+<td class="p-4">
+{{ booking.customer.username }}
+</td>
+
+<td class="p-4">
+{{ booking.room.title }}
+</td>
+
+<td class="p-4">
+{{ booking.check_in }}
+</td>
+
+<td class="p-4">
+{{ booking.check_out }}
+</td>
+
+<td class="p-4">
+{{ booking.guests }}
+</td>
+
+<td class="p-4">
+
+<span class="px-2 py-1 text-sm rounded bg-gray-200">
+{{ booking.booking_status }}
+</span>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6" class="p-6 text-center text-gray-500">
+No bookings yet
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

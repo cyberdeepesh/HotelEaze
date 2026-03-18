@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+<!-- HOTEL HEADER -->
+
+<div class="grid md:grid-cols-2 gap-8 mb-10">
+
+<div>
+
+{% if hotel.hotel_image %}
+<img src="{{ hotel.hotel_image.url }}" class="rounded-xl w-full h-80 object-cover">
+{% else %}
+<img src="https://via.placeholder.com/600x400" class="rounded-xl w-full h-80 object-cover">
+{% endif %}
+
+</div>
+
+<div>
+
+<h1 class="text-4xl font-bold mb-3">
+{{ hotel.name }}
+</h1>
+
+<p class="text-gray-500 mb-2">
+{{ hotel.city }}
+</p>
+
+<p class="text-yellow-500 mb-4">
+⭐ {{ hotel.rating }} Rating
+</p>
+
+<p class="text-gray-600 mb-6">
+{{ hotel.description }}
+</p>
+
+<div class="text-sm text-gray-500">
+
+<p>Email: {{ hotel.contact_email }}</p>
+<p>Phone: {{ hotel.contact_phone }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ROOMS -->
+
+<h2 class="text-3xl font-bold mb-6">
+Available Rooms
+</h2>
+
+<div class="space-y-6">
+
+{% for room in rooms %}
+
+<div class="bg-white border rounded-xl shadow-md p-6 grid md:grid-cols-3 gap-6">
+
+<div>
+
+{% with room.roomimage_set.first as img %}
+{% if img %}
+<img src="{{ img.image.url }}" class="rounded-lg h-40 w-full object-cover">
+{% else %}
+<img src="https://via.placeholder.com/300x200" class="rounded-lg h-40 w-full object-cover">
+{% endif %}
+{% endwith %}
+
+</div>
+
+<div>
+
+<h3 class="text-xl font-semibold mb-2">
+{{ room.title }}
+</h3>
+
+<p class="text-gray-500 text-sm mb-2">
+Type: {{ room.room_type }}
+</p>
+
+<p class="text-gray-500 text-sm mb-2">
+Capacity: {{ room.capacity }} Guests
+</p>
+
+<p class="text-gray-600 text-sm mb-3">
+{{ room.description|truncatewords:25 }}
+</p>
+
+<div class="flex flex-wrap gap-2">
+
+{% for amenity in room.amenities.all %}
+<span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded">
+{{ amenity.name }}
+</span>
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="flex flex-col justify-between">
+
+<div>
+
+<p class="text-3xl font-bold text-blue-600">
+${{ room.price_per_night }}
+</p>
+
+<p class="text-gray-400 text-sm">
+per night
+</p>
+
+</div>
+
+<a href="{% url 'create_booking' room.id %}"
+class="mt-4 bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700">
+
+Book Now
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p class="text-gray-500">
+No rooms available for this hotel.
+</p>
+
+{% endfor %}
+
+</div>
+
+
+<!-- REVIEWS -->
+
+<h2 class="text-3xl font-bold mt-16 mb-6">
+Guest Reviews
+</h2>
+
+<div class="space-y-6">
+
+{% for review in reviews %}
+
+<div class="bg-white border rounded-xl p-6 shadow">
+
+<div class="flex justify-between mb-2">
+
+<strong>
+{{ review.customer.username }}
+</strong>
+
+<span class="text-yellow-500">
+⭐ {{ review.rating }}
+</span>
+
+</div>
+
+<p class="text-gray-600 text-sm mb-2">
+{{ review.comment }}
+</p>
+
+<p class="text-gray-400 text-xs">
+{{ review.created_at|date:"d M Y" }}
+</p>
+
+</div>
+
+{% empty %}
+
+<p class="text-gray-400">
+No reviews yet.
+</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

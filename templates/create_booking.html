@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+<h1 class="text-3xl font-bold mb-6">
+Create Booking
+</h1>
+
+<div class="bg-white p-6 rounded-xl shadow">
+
+<form method="POST" class="space-y-5">
+
+{% csrf_token %}
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Registered Customer
+</label>
+{{ form.customer }}
+</div>
+
+<p class="text-sm text-gray-500">
+Leave empty to create guest booking
+</p>
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Guest Name
+</label>
+{{ form.guest_name }}
+</div>
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Guest Phone
+</label>
+{{ form.guest_phone }}
+</div>
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Room
+</label>
+{{ form.room }}
+</div>
+
+<div class="grid grid-cols-2 gap-4">
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Check In
+</label>
+{{ form.check_in }}
+</div>
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Check Out
+</label>
+{{ form.check_out }}
+</div>
+
+</div>
+
+<div>
+<label class="block text-sm font-medium mb-1">
+Guests
+</label>
+{{ form.guests }}
+</div>
+
+<button
+class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">
+
+Create Booking
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

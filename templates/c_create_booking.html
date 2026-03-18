@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto py-10 px-6">
+
+<h1 class="text-3xl font-bold mb-8">
+Book Room
+</h1>
+
+<div class="bg-white shadow rounded-xl p-8">
+
+<h2 class="text-xl font-semibold mb-4">
+{{ room.title }}
+</h2>
+
+<p class="text-gray-500 mb-6">
+Price: ${{ room.price_per_night }} per night
+</p>
+
+<form id="bookingForm" method="POST">
+
+{% csrf_token %}
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<input
+type="date"
+name="check_in"
+required
+class="border p-3 rounded"
+>
+
+<input
+type="date"
+name="check_out"
+required
+class="border p-3 rounded"
+>
+
+<input
+type="number"
+name="guests"
+placeholder="Guests"
+required
+class="border p-3 rounded"
+>
+
+<input
+type="text"
+name="guest_name"
+placeholder="Guest Name"
+required
+class="border p-3 rounded"
+>
+
+<input
+type="text"
+name="guest_phone"
+placeholder="Phone Number"
+required
+class="border p-3 rounded"
+>
+
+<select name="payment_method" class="border p-3 rounded">
+
+<option value="card">Card</option>
+<option value="upi">UPI</option>
+<option value="netbanking">Net Banking</option>
+<option value="cod">Pay at Hotel</option>
+
+</select>
+
+</div>
+
+<button
+type="button"
+onclick="openPayment()"
+class="mt-6 bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">
+
+Proceed to Payment
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- FAKE PAYMENT MODAL -->
+
+<div id="paymentModal"
+class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl w-96">
+
+<h2 class="text-xl font-bold mb-4">
+Fake Payment Gateway
+</h2>
+
+<p class="text-gray-500 mb-6">
+This is a simulated payment.
+</p>
+
+<button
+onclick="completePayment()"
+class="w-full bg-green-600 text-white py-3 rounded mb-3">
+
+Pay Now
+
+</button>
+
+<button
+onclick="closePayment()"
+class="w-full bg-gray-300 py-3 rounded">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function openPayment() {
+
+document.getElementById("paymentModal").classList.remove("hidden")
+
+}
+
+function closePayment() {
+
+document.getElementById("paymentModal").classList.add("hidden")
+
+}
+
+function completePayment(){
+
+document.getElementById("bookingForm").submit()
+
+}
+
+</script>
+
+{% endblock %}

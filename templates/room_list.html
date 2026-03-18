@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-6">
+
+<h1 class="text-3xl font-bold">Rooms</h1>
+
+<a href="{% url 'room_create' %}"
+class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+Add Room
+</a>
+
+</div>
+
+<div class="bg-white shadow rounded-xl overflow-hidden">
+
+<table class="w-full">
+
+<thead class="bg-gray-100">
+<tr>
+<th class="p-4 text-left">Images</th>
+<th class="p-4 text-left">Room</th>
+<th class="p-4 text-left">Hotel</th>
+<th class="p-4 text-left">Price</th>
+<th class="p-4 text-left">Capacity</th>
+<th class="p-4 text-left">Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for room in rooms %}
+
+<tr class="border-t">
+
+
+<td class="p-4 flex gap-2">
+
+{% for image in room.images.all %}
+
+<img src="{{ image.image.url }}"
+class="w-12 h-12 object-cover rounded">
+
+{% endfor %}
+
+</td>    
+
+
+
+<td class="p-4">
+{{ room.title }}
+</td>
+
+<td class="p-4">
+{{ room.hotel.name }}
+</td>
+
+<td class="p-4">
+₹{{ room.price_per_night }}
+</td>
+
+<td class="p-4">
+{{ room.capacity }}
+</td>
+
+<td class="p-4">
+
+<a href="{% url 'room_edit' room.id %}"
+class="text-indigo-600 font-medium">
+Edit
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5" class="p-6 text-center text-gray-500">
+No rooms added
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
